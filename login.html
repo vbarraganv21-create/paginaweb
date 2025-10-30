@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+  <div class="login-container">
+    <h2>Iniciar Sesión</h2>
+
+    <!-- FORMULARIO DE LOGIN -->
+    <form id="loginForm">
+      <!-- Campo de correo -->
+      <div class="input-group">
+        <label for="correo">Correo electrónico</label>
+        <input type="email" id="correo" name="correo" required>
+      </div>
+
+      <!-- Campo de contraseña -->
+      <div class="input-group">
+        <label for="contraseña">Contraseña</label>
+        <input type="password" id="contraseña" name="contraseña" required>
+      </div>
+
+      <!-- Botón de enviar -->
+      <button type="submit" class="btn-login">Ingresar</button>
+    </form>
+
+    <!-- Enlace para ir al registro -->
+    <p class="registro-texto">
+      ¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a>
+    </p>
+  </div>
+
+  <script>
+    // --- Este script maneja el envío del formulario ---
+    const form = document.getElementById('loginForm');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); // Evita que se recargue la página
+
+      // Capturamos los valores de los inputs
+      const correo = document.getElementById('correo').value;
+      const contraseña = document.getElementById('contraseña').value;
+
+      try {
+        // Enviamos los datos al backend usando fetch()
+        const respuesta = await fetch('http://localhost:3000/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ correo, contraseña })
+        });
+
+        // Convertimos la respuesta a JSON
+        const data = await respuesta.json();
+
+        // Verificamos si el login fue exitoso
+        if (respuesta.ok) {
+          alert('✅ ' + data.mensaje);
+          // Ejemplo: redirigir a otra página si el login fue exitoso
+          // window.location.href = "perfil.html";
+        } else {
+          alert('❌ ' + data.mensaje);
+        }
+
+      } catch (error) {
+        console.error('Error al conectar con el servidor:', error);
+        alert('⚠️ No se pudo conectar con el servidor.');
+      }
+    });
+  </script>
+
+</body>
+</html>
